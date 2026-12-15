@@ -1,69 +1,165 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { SkillCategory } from "@/lib/skill";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface Props {
   category: SkillCategory;
+  index?: number;
+  active?: boolean;
+  onActivate?: () => void;
 }
 
-export default function SkillCard({ category }: Props) {
+const ACCENTS = [
+  {
+    ring: "from-indigo-500 to-violet-400",
+    meter: "from-indigo-500 to-violet-400",
+    chip: "border-indigo-400/25 bg-indigo-500/10 text-indigo-200 hover:border-indigo-300/50",
+    glow: "bg-indigo-500/20",
+  },
+  {
+    ring: "from-cyan-400 to-teal-300",
+    meter: "from-cyan-400 to-teal-300",
+    chip: "border-cyan-400/25 bg-cyan-500/10 text-cyan-100 hover:border-cyan-300/50",
+    glow: "bg-cyan-500/20",
+  },
+  {
+    ring: "from-fuchsia-400 to-pink-400",
+    meter: "from-fuchsia-400 to-pink-400",
+    chip: "border-fuchsia-400/25 bg-fuchsia-500/10 text-fuchsia-100 hover:border-fuchsia-300/50",
+    glow: "bg-fuchsia-500/20",
+  },
+  {
+    ring: "from-amber-300 to-orange-400",
+    meter: "from-amber-300 to-orange-400",
+    chip: "border-amber-400/25 bg-amber-500/10 text-amber-100 hover:border-amber-300/50",
+    glow: "bg-amber-500/15",
+  },
+];
+
+export default function SkillCard({
+  category,
+  index = 0,
+  active = false,
+  onActivate,
+}: Props) {
+  const prefersReduced = useReducedMotion();
   const Icon = category.icon;
+  const accent = ACCENTS[index % ACCENTS.length];
+  const ref = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(prefersReduced ?? false);
+  const mastery = Math.min(92, 68 + category.skills.length * 4);
+
+  useEffect(() => {
+    if (prefersReduced) {
+      setVisible(true);
+      return;
+    }
+
+    const node = ref.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [prefersReduced]);
 
   return (
     <motion.article
-      whileHover={{
-        y: -8,
-      }}
+      ref={ref}
+      initial={prefersReduced ? false : { opacity: 0, x: -24 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
       transition={{
-        duration: 0.3,
+        duration: 0.5,
+        delay: prefersReduced ? 0 : Math.min(index * 0.08, 0.32),
+        ease: [0.16, 1, 0.3, 1],
       }}
-      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur-xl transition-all duration-300 hover:border-indigo-500/40 hover:shadow-[0_0_60px_rgba(99,102,241,.18)]"
+      onMouseEnter={onActivate}
+      onFocus={onActivate}
+      className={`skill-band group relative rounded-3xl border p-6 transition-[border-color,background,transform] duration-300 md:p-8 ${
+        visible ? "is-visible" : ""
+      } ${
+        active
+          ? "border-white/20 bg-white/[0.07] shadow-[0_20px_60px_rgba(99,102,241,0.12)]"
+          : "border-white/10 bg-white/[0.03] hover:border-white/15 hover:bg-white/[0.05]"
+      }`}
+      style={{ willChange: "transform, opacity" }}
     >
-      {/* Hover Glow */}
+      <div
+        className={`pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full ${accent.glow} opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100`}
+      />
 
-      <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">
-        <div className="absolute -left-24 top-0 h-48 w-48 rounded-full bg-indigo-500/20 blur-3xl" />
-
-        <div className="absolute bottom-0 right-0 h-48 w-48 rounded-full bg-cyan-500/20 blur-3xl" />
-      </div>
-
-      <div className="relative z-10">
-        {/* Header */}
-
-        <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-indigo-500/20 bg-indigo-500/10">
-            <Icon className="h-6 w-6 text-indigo-300" />
+      <div className="relative z-10 grid gap-6 lg:grid-cols-[220px_1fr] lg:items-start">
+        {/* Left signal node */}
+        <div className="flex items-start gap-4">
+          <div
+            className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${accent.ring} ${
+              active && !prefersReduced ? "skill-pulse" : ""
+            }`}
+          >
+            <div className="absolute inset-[2px] rounded-[0.9rem] bg-[#0a1020]" />
+            <Icon className="relative z-10 h-6 w-6 text-white" />
           </div>
 
           <div>
-            <h3 className="text-2xl font-bold text-white">{category.title}</h3>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gray-500">
+              {category.id}
+            </p>
+            <h3 className="mt-2 text-xl font-bold text-white md:text-2xl">
+              {category.title}
+            </h3>
+            <p className="mt-2 text-sm text-gray-400">
+              {category.skills.length} tools in stack
+            </p>
           </div>
         </div>
 
-        {/* Skills */}
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          {category.skills.map((skill) => (
-            <span
-              key={skill}
-              className="rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300 transition hover:border-indigo-400 hover:bg-indigo-500/20"
-            >
-              • {skill}
+        {/* Right skill surface */}
+        <div>
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <span className="text-xs uppercase tracking-[0.2em] text-gray-500">
+              Proficiency signal
             </span>
-          ))}
-        </div>
+            <span className="font-mono text-sm text-cyan-300">{mastery}%</span>
+          </div>
 
-        {/* Divider */}
+          <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div
+              className={`skill-meter h-full rounded-full bg-gradient-to-r ${accent.meter}`}
+              style={{
+                animationDelay: prefersReduced ? "0ms" : `${index * 90}ms`,
+                width: `${mastery}%`,
+              }}
+            />
+          </div>
 
-        <div className="my-8 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
-        {/* Footer */}
-
-        <div className="flex items-center justify-between text-xs uppercase tracking-[0.25em] text-gray-500">
-          <span>{category.id}</span>
-
-          <span>{category.version}</span>
+          <div className="flex flex-wrap gap-2.5">
+            {category.skills.map((skill, skillIndex) => (
+              <span
+                key={skill}
+                className={`skill-chip rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 ${accent.chip}`}
+                style={{
+                  animationDelay: prefersReduced
+                    ? "0ms"
+                    : `${120 + index * 60 + skillIndex * 55}ms`,
+                  animationPlayState: visible ? "running" : "paused",
+                }}
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </motion.article>

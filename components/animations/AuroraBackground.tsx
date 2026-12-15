@@ -1,36 +1,55 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 const blobs = [
   {
     size: "h-[450px] w-[450px]",
     color: "from-indigo-600/35 to-blue-500/5",
     position: "-top-20 -left-24",
-    duration: 12,
+    className: "aurora-blob aurora-blob-a",
   },
   {
     size: "h-[380px] w-[380px]",
-    color: "from-purple-600/35 to-pink-500/5",
+    color: "from-violet-600/30 to-fuchsia-500/5",
     position: "top-32 right-0",
-    duration: 16,
+    className: "aurora-blob aurora-blob-b",
   },
   {
     size: "h-[320px] w-[320px]",
     color: "from-cyan-500/25 to-indigo-500/5",
     position: "bottom-0 left-1/3",
-    duration: 18,
+    className: "aurora-blob aurora-blob-c",
   },
 ];
 
+/** CSS-driven ambient glow — paused when offscreen / reduced motion. */
 export default function AuroraBackground() {
+  const prefersReduced = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(true);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node || prefersReduced) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setActive(entry.isIntersecting),
+      { rootMargin: "80px", threshold: 0.05 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [prefersReduced]);
+
   return (
-    <>
-      {/* Base Background */}
-
+    <div
+      ref={rootRef}
+      className={`absolute inset-0 overflow-hidden ${active && !prefersReduced ? "aurora-active" : "aurora-paused"}`}
+      aria-hidden
+    >
       <div className="absolute inset-0 bg-[#050816]" />
-
-      {/* Grid */}
 
       <div
         className="absolute inset-0 opacity-[0.06]"
@@ -43,52 +62,24 @@ export default function AuroraBackground() {
         }}
       />
 
-      {/* Gradient Blobs */}
-
       {blobs.map((blob, index) => (
-        <motion.div
+        <div
           key={index}
-          animate={{
-            x: [0, 40, -30, 0],
-            y: [0, -30, 20, 0],
-            scale: [1, 1.15, 0.95, 1],
-          }}
-          transition={{
-            duration: blob.duration,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className={`absolute ${blob.position} ${blob.size} rounded-full bg-gradient-to-br ${blob.color} blur-[120px]`}
+          className={`absolute ${blob.position} ${blob.size} rounded-full bg-gradient-to-br ${blob.color} blur-[120px] ${blob.className}`}
         />
       ))}
 
-      {/* Aurora Beam */}
-
-      <motion.div
-        animate={{
-          rotate: [0, 8, -8, 0],
-        }}
-        transition={{
-          duration: 18,
-          repeat: Infinity,
-        }}
-        className="absolute left-1/2 top-0 h-[1000px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-b from-indigo-500/10 via-purple-500/5 to-transparent blur-[160px]"
-      />
-
-      {/* Noise Overlay */}
+      <div className="aurora-beam absolute left-1/2 top-0 h-[1000px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-b from-indigo-500/10 via-violet-500/5 to-transparent blur-[160px]" />
 
       <div
         className="absolute inset-0 opacity-[0.03]"
         style={{
-          backgroundImage:
-            "radial-gradient(circle, white 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
           backgroundSize: "22px 22px",
         }}
       />
 
-      {/* Bottom Fade */}
-
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050816] to-transparent" />
-    </>
+    </div>
   );
 }

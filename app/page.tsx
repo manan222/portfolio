@@ -1,26 +1,27 @@
-import About from "../sections/About/About";
-import Experience from "../sections/Experience/Experience";
+import Navbar from "../components/layout/Navbar";
+import ScrollProgress from "../components/animations/ScrollProgress";
+import BackToTop from "../components/animations/BackToTop";
 import Hero from "../sections/Hero/Hero";
-import Projects from "../sections/Projects/Projects";
+import Experience from "../sections/Experience/Experience";
 import Skills from "../sections/Skills/Skills";
-import Footer from "../components/layout/Footer";
+import Projects from "../sections/Projects/Projects";
 import Contact from "../sections/Contact/Contact";
-
-
-
-
+import Footer from "../components/layout/Footer";
 
 export default function HomePage() {
   return (
-    <main className="overflow-x-hidden">
-      <Hero />
-      {/* <About/> */}
-      <Experience/>
-      <Skills />
-      
-      <Projects/>
-      <Contact/>
-      <Footer/>
-    </main>
+    <>
+      <ScrollProgress />
+      <Navbar />
+      <main className="overflow-x-hidden">
+        <Hero />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Contact />
+        <Footer />
+      </main>
+      <BackToTop />
+    </>
   );
 }

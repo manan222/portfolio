@@ -1,27 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
-export default function useMousePosition() {
-  const [mousePosition, setMousePosition] = useState({
-    x: 0,
-    y: 0,
-  });
+/**
+ * Tracks pointer via rAF + refs — no React re-renders on every mousemove.
+ */
+export default function useMousePosition(
+  onMove: (x: number, y: number) => void,
+  enabled = true
+) {
+  const frame = useRef<number | null>(null);
+  const latest = useRef({ x: 0, y: 0 });
+  const callback = useRef(onMove);
+  callback.current = onMove;
 
   useEffect(() => {
-    const updateMouse = (e: MouseEvent) => {
-      setMousePosition({
-        x: e.clientX,
-        y: e.clientY,
+    if (!enabled) return;
+
+    const handleMove = (event: MouseEvent) => {
+      latest.current = { x: event.clientX, y: event.clientY };
+
+      if (frame.current != null) return;
+
+      frame.current = window.requestAnimationFrame(() => {
+        frame.current = null;
+        callback.current(latest.current.x, latest.current.y);
       });
     };
 
-    window.addEventListener("mousemove", updateMouse);
+    window.addEventListener("mousemove", handleMove, { passive: true });
 
     return () => {
-      window.removeEventListener("mousemove", updateMouse);
+      window.removeEventListener("mousemove", handleMove);
+      if (frame.current != null) {
+        window.cancelAnimationFrame(frame.current);
+      }
     };
-  }, []);
-
-  return mousePosition;
+  }, [enabled]);
 }

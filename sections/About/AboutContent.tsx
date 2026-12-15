@@ -207,7 +207,8 @@ export default function AboutContent() {
           </Button>
 
           <Button
-            href="/resume.pdf"
+            href="/Abdul_Manan_resumee.pdf"
+            download="Abdul_Manan_resumee.pdf"
             variant="secondary"
           >
             Download Resume

@@ -1,65 +1,81 @@
 "use client";
 
-import { motion } from "framer-motion";
-
-
+import { useReducedMotion } from "framer-motion";
 
 import Container from "../../components/layout/Container";
-import SectionHeading from "../../components/ui/SectionHeading";
-import { staggerContainer } from "../../utils/animation";
+import Reveal from "../../components/animations/Reveal";
+import { EXPERIENCE } from "../../lib/experience";
 import Timeline from "./Timeline";
 
-
 export default function Experience() {
+  const prefersReduced = useReducedMotion();
+  const yearsActive = "6+";
+  const companies = EXPERIENCE.length;
+  const currentRole = EXPERIENCE.find((item) => item.current);
+
   return (
     <section
       id="experience"
-      className="relative overflow-hidden bg-[#050816] py-32"
+      className="reveal-ready relative overflow-hidden bg-[#050816] py-32"
     >
-      {/* ==============================
-          Background Effects
-      =============================== */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(99,102,241,0.12),_transparent_50%)]" />
+      <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[140px]" />
 
-      <div className="absolute left-0 top-40 h-80 w-80 rounded-full bg-indigo-600/10 blur-[160px]" />
-
-      <div className="absolute right-0 top-20 h-96 w-96 rounded-full bg-cyan-500/10 blur-[180px]" />
-
-      <div className="absolute bottom-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-purple-500/10 blur-[180px]" />
-
-      {/* Grid Overlay */}
-
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px)
-          `,
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      {/* ==============================
-          Content
-      =============================== */}
+      {!prefersReduced && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-[6%] top-32 hidden opacity-20 xl:block"
+        >
+          <div className="h-52 w-52 rounded-[2rem] border border-white/10 rotate-12" />
+          <div className="absolute left-8 top-8 h-52 w-52 rounded-[2rem] border border-dashed border-cyan-400/20 -rotate-6" />
+        </div>
+      )}
 
       <Container>
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.15,
-          }}
-        >
-          <SectionHeading
-            title="Experience"
-            subtitle="My professional journey building scalable products, enterprise applications and modern user experiences."
-          />
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <Reveal>
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-violet-200">
+              Career chronicle
+            </div>
+            <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+              Professional{" "}
+              <span className="bg-gradient-to-r from-indigo-300 via-violet-200 to-cyan-300 bg-clip-text text-transparent">
+                Experience
+              </span>
+            </h2>
+            <p className="mt-5 max-w-xl text-gray-400">
+              A progressive path through enterprise products, SaaS platforms, and
+              frontend systems — focused on craft, performance, and delivery.
+            </p>
+          </Reveal>
 
-          <Timeline />
-        </motion.div>
+          <Reveal delay={0.08}>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { label: "Years", value: yearsActive },
+                { label: "Roles", value: companies },
+                {
+                  label: "Now",
+                  value: currentRole ? "Active" : "Open",
+                },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-5 text-center backdrop-blur-sm"
+                >
+                  <p className="text-2xl font-black text-white sm:text-3xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-gray-500">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+
+        <Timeline />
       </Container>
     </section>
   );

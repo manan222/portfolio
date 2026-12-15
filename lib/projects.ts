@@ -16,6 +16,38 @@ export const PROJECTS: Project[] = [
   {
     id: 1,
 
+    title: "DMS",
+
+    category: "Enterprise",
+
+    subtitle: "Decision Management System",
+
+    description:
+      "The Decision Management System is an automated credit evaluation platform that processes loan applications in real time. By applying advanced risk scorecards, policy checks, and validation filters, the engine eliminates underwriting latency and automates risk-based pricing to help financial institutions make accurate credit decisions instantly.",
+
+    image: "/images/projects/dms.png",
+
+    github: "",
+
+    demo: "",
+
+    featured: true,
+
+    technologies: ["React", "Tailwind CSS", "TypeScript"],
+
+    features: [
+      "Real-time Credit Evaluation",
+      "Risk Scorecards",
+      "Policy Checks",
+      "Validation Filters",
+      "Risk-based Pricing",
+      "Automated Underwriting",
+    ],
+  },
+
+  {
+    id: 2,
+
     title: "Seulah",
 
     category: "Enterprise",
@@ -54,7 +86,7 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    id: 2,
+    id: 3,
 
     title: "Bandre",
 
@@ -93,7 +125,7 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    id: 3,
+    id: 4,
 
     title: "Ingenious Track",
 
@@ -132,7 +164,7 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    id: 4,
+    id: 5,
 
     title: "The Looks",
 
@@ -168,7 +200,7 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    id: 5,
+    id: 6,
 
     title: "Neo Solutions",
 
@@ -203,7 +235,7 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    id: 6,
+    id: 7,
 
     title: "Progressive Loan Application",
 
@@ -238,7 +270,7 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    id: 7,
+    id: 8,
 
     title: "Data Migrator",
 
@@ -273,7 +305,7 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    id: 8,
+    id: 9,
 
     title: "AbokiFX",
 

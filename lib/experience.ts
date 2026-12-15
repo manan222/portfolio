@@ -28,7 +28,7 @@ export const EXPERIENCE: Experience[] = [
 
     current: true,
 
-    logo: "/images/company/neo.png",
+    logo: "",
 
     description:
       "Building scalable enterprise applications, CMS platforms and modern web experiences using React, Next.js and TypeScript.",
@@ -69,7 +69,7 @@ export const EXPERIENCE: Experience[] = [
 
     current: false,
 
-    logo: "/images/company/gosaas.png",
+    logo: "",
 
     description:
       "Worked on enterprise ETL platform processing millions of records daily using MERN Stack.",
@@ -110,7 +110,7 @@ export const EXPERIENCE: Experience[] = [
 
     current: false,
 
-    logo: "/images/company/codility.png",
+    logo: "",
 
     description:
       "Developed responsive web applications using React.js and modern frontend technologies.",
@@ -149,7 +149,7 @@ export const EXPERIENCE: Experience[] = [
 
     current: false,
 
-    logo: "/images/company/luminogics.png",
+    logo: "",
 
     description:
       "Completed intensive React.js training and developed single-page applications.",

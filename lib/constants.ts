@@ -4,10 +4,6 @@ export const NAV_LINKS = [
     href: "#home",
   },
   {
-    label: "About",
-    href: "#about",
-  },
-  {
     label: "Experience",
     href: "#experience",
   },

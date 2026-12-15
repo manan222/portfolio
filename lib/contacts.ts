@@ -4,6 +4,7 @@ import {
   FaEnvelope,
   FaPhoneAlt,
   FaMapMarkerAlt,
+  FaWhatsapp,
 } from "react-icons/fa";
 
 export interface ContactItem {
@@ -16,7 +17,7 @@ export interface ContactItem {
 export const CONTACT_INFO: ContactItem[] = [
   {
     title: "Email",
-    value: "abdulmanan222111@gmail.com", // Replace with your email
+    value: "abdulmanan222111@gmail.com",
     href: "mailto:abdulmanan222111@gmail.com",
     icon: FaEnvelope,
   },
@@ -25,6 +26,12 @@ export const CONTACT_INFO: ContactItem[] = [
     value: "+92 323 4314270",
     href: "tel:+923234314270",
     icon: FaPhoneAlt,
+  },
+  {
+    title: "WhatsApp",
+    value: "+92 323 4314270",
+    href: "https://wa.me/923234314270",
+    icon: FaWhatsapp,
   },
   {
     title: "Location",
@@ -44,5 +51,10 @@ export const SOCIAL_LINKS = [
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/abdul-manan-ali-26774415a/",
     icon: FaLinkedin,
+  },
+  {
+    name: "WhatsApp",
+    href: "https://wa.me/923234314270",
+    icon: FaWhatsapp,
   },
 ];
