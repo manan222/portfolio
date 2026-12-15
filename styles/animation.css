@@ -533,6 +533,26 @@
   will-change: transform;
 }
 
+/* ---------- Page loader ---------- */
+
+.loader-pulse {
+  animation: loaderPulse 2s ease-in-out infinite;
+}
+
+@keyframes loaderPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 40px 4px rgba(34, 211, 238, 0.2);
+  }
+}
+
+.loader-ring {
+  animation: spinSlow 4s linear infinite;
+}
+
 /* ---------- Header / Footer ---------- */
 
 .site-header-shell {
@@ -753,6 +773,8 @@
   .section-nav-highlight::after,
   .skill-card-highlight,
   .footer-marquee,
+  .loader-pulse,
+  .loader-ring,
   .scroll-dot,
   .animate-float,
   .float,

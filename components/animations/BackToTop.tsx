@@ -10,13 +10,13 @@ export default function BackToTop() {
 
   useEffect(() => {
     const update = () => {
-      const scrollTop = window.scrollY;
-      const viewport = window.innerHeight;
-      const fullHeight = document.documentElement.scrollHeight;
-      const distanceFromBottom = fullHeight - (scrollTop + viewport);
+      const hero = document.getElementById("home");
+      const heroBottom = hero
+        ? hero.offsetTop + hero.offsetHeight
+        : window.innerHeight;
 
-      // Show near the end of the page (footer / contact area)
-      setVisible(distanceFromBottom < 520 || scrollTop + viewport >= fullHeight - 80);
+      // Show as soon as the user scrolls past the hero section
+      setVisible(window.scrollY >= heroBottom - 80);
     };
 
     update();
