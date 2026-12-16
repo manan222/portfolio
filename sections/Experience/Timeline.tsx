@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import { EXPERIENCE } from "../../lib/experience";
 import TimelineItem from "./TimelineItem";
+import useMobileLite from "../../hooks/useMobileLite";
 import { easeOutExpo } from "../../utils/animation";
 import { scrollToSection } from "../../utils/scrollToSection";
 
@@ -16,8 +17,10 @@ function formatTenure(startDate: string, endDate: string, current: boolean) {
 
 export default function Timeline() {
   const prefersReduced = useReducedMotion();
+  const mobileLite = useMobileLite();
   const [activeId, setActiveId] = useState(EXPERIENCE[0]?.id ?? 1);
   const lockedId = useRef<number | null>(null);
+  const skipEntrance = Boolean(prefersReduced || mobileLite);
 
   const activeIndex = useMemo(
     () => EXPERIENCE.findIndex((item) => item.id === activeId),
@@ -176,12 +179,12 @@ export default function Timeline() {
           <motion.div
             key={item.id}
             id={`experience-${item.id}`}
-            initial={prefersReduced ? false : { opacity: 0, y: 28 }}
+            initial={skipEntrance ? false : { opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.08, margin: "0px 0px -10% 0px" }}
             transition={{
               duration: 0.5,
-              delay: prefersReduced ? 0 : Math.min(index * 0.08, 0.24),
+              delay: skipEntrance ? 0 : Math.min(index * 0.08, 0.24),
               ease: easeOutExpo,
             }}
             onFocus={() => setActiveId(item.id)}

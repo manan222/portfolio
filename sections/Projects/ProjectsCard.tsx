@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 
+import useMobileLite from "../../hooks/useMobileLite";
 import { Project } from "../../lib/projects";
 
 interface Props {
@@ -18,23 +19,25 @@ export default function ProjectCard({
   featuredSlot = false,
 }: Props) {
   const prefersReduced = useReducedMotion();
+  const mobileLite = useMobileLite();
+  const skipEntrance = Boolean(prefersReduced || mobileLite);
   const technologies = project.technologies.slice(0, featuredSlot ? 6 : 4);
   const remaining = project.technologies.length - technologies.length;
   const number = String(index + 1).padStart(2, "0");
 
   return (
     <motion.article
-      layout={!prefersReduced}
-      initial={prefersReduced ? false : { opacity: 0, y: 28, scale: 0.98 }}
+      layout={!skipEntrance}
+      initial={skipEntrance ? false : { opacity: 0, y: 28, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.18 }}
+      viewport={{ once: true, amount: 0.08, margin: "0px 0px -10% 0px" }}
       transition={{
         duration: 0.65,
-        delay: prefersReduced ? 0 : Math.min(index * 0.07, 0.35),
+        delay: skipEntrance ? 0 : Math.min(index * 0.07, 0.35),
         ease: [0.22, 1, 0.36, 1],
       }}
       whileHover={
-        prefersReduced
+        skipEntrance
           ? undefined
           : {
               y: -5,
@@ -46,7 +49,6 @@ export default function ProjectCard({
           ? "md:col-span-2 md:grid md:grid-cols-[1.1fr_0.9fr] md:gap-8"
           : ""
       }`}
-      style={{ willChange: "transform, opacity" }}
     >
       <div className="project-glow" />
       <div className="project-sheen" />

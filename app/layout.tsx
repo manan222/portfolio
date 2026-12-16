@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { metadata } from "../lib/metaData";
@@ -9,6 +10,13 @@ const inter = Inter({
 });
 
 export { metadata };
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#050816",
+};
 
 export default function RootLayout({
   children,

@@ -1,12 +1,15 @@
 import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
+import { getScrollY, shouldUseNativeScroll } from "./device";
+
 gsap.registerPlugin(ScrollToPlugin);
 
 const DEFAULT_OFFSET = 104;
 
 let activeTween: gsap.core.Tween | null = null;
 let activeOnInterrupt: (() => void) | undefined;
+let nativeScrollTimer: number | null = null;
 
 function getScrollPadding() {
   if (typeof window === "undefined") return DEFAULT_OFFSET;
@@ -16,7 +19,7 @@ function getScrollPadding() {
 }
 
 function getSectionTop(section: HTMLElement) {
-  return section.getBoundingClientRect().top + window.scrollY;
+  return section.getBoundingClientRect().top + getScrollY();
 }
 
 function highlightSection(section: HTMLElement) {
@@ -29,34 +32,75 @@ function highlightSection(section: HTMLElement) {
 }
 
 export type ScrollToSectionOptions = {
-  /** Instant jump when reduced motion is preferred */
   reducedMotion?: boolean;
   duration?: number;
-  /** Extra offset beyond CSS scroll-padding (px). */
   offset?: number;
   highlight?: boolean;
   onComplete?: () => void;
   onInterrupt?: () => void;
 };
 
-function animateScrollTo(
-  top: number,
-  options: ScrollToSectionOptions = {}
-) {
+function clearActiveScroll(callInterrupt = true) {
   if (activeTween) {
     activeTween.kill();
     activeTween = null;
+  }
+  if (nativeScrollTimer != null) {
+    window.clearTimeout(nativeScrollTimer);
+    nativeScrollTimer = null;
+  }
+  if (callInterrupt) {
     const previousInterrupt = activeOnInterrupt;
     activeOnInterrupt = undefined;
     previousInterrupt?.();
+  } else {
+    activeOnInterrupt = undefined;
+  }
+}
+
+/**
+ * Native scroll that works on iOS Safari (html + body + window).
+ * GSAP ScrollTo + autoKill often fails with iOS rubber-banding.
+ */
+function nativeScrollTo(top: number, smooth: boolean, onComplete?: () => void) {
+  const clamped = Math.max(0, top);
+
+  try {
+    window.scrollTo({
+      top: clamped,
+      behavior: smooth ? "smooth" : "auto",
+    });
+  } catch {
+    window.scrollTo(0, clamped);
   }
 
+  // Legacy WebKit / iOS fallbacks
+  document.documentElement.scrollTop = clamped;
+  document.body.scrollTop = clamped;
+
+  const settleMs = smooth ? Math.min(1200, 400 + Math.abs(getScrollY() - clamped) * 0.4) : 0;
+  nativeScrollTimer = window.setTimeout(() => {
+    nativeScrollTimer = null;
+    // Hard snap if smooth scroll stalled (common on iOS)
+    if (Math.abs(getScrollY() - clamped) > 8) {
+      window.scrollTo(0, clamped);
+      document.documentElement.scrollTop = clamped;
+      document.body.scrollTop = clamped;
+    }
+    activeOnInterrupt = undefined;
+    onComplete?.();
+  }, settleMs);
+}
+
+function animateScrollTo(top: number, options: ScrollToSectionOptions = {}) {
+  clearActiveScroll(true);
   activeOnInterrupt = options.onInterrupt;
 
-  if (options.reducedMotion) {
-    window.scrollTo(0, top);
-    activeOnInterrupt = undefined;
-    options.onComplete?.();
+  const useNative =
+    options.reducedMotion || shouldUseNativeScroll();
+
+  if (useNative) {
+    nativeScrollTo(top, !options.reducedMotion, options.onComplete);
     return;
   }
 
@@ -66,7 +110,7 @@ function animateScrollTo(
     overwrite: true,
     scrollTo: {
       y: top,
-      autoKill: true,
+      autoKill: false,
     },
     onComplete: () => {
       activeTween = null;
@@ -76,10 +120,6 @@ function animateScrollTo(
   });
 }
 
-/**
- * Navigate to a section with GSAP ScrollToPlugin.
- * A new call kills any in-flight scroll so rapid nav clicks stay reliable.
- */
 export function scrollToSection(
   id: string,
   options: ScrollToSectionOptions = {}
@@ -95,14 +135,18 @@ export function scrollToSection(
   return true;
 }
 
-/** Jump to the absolute top of the page (kills any in-flight section scroll). */
 export function scrollToTop(options: ScrollToSectionOptions = {}) {
-  animateScrollTo(0, options);
+  // Always prefer a decisive jump to 0 on mobile / iOS
+  animateScrollTo(0, {
+    ...options,
+    reducedMotion: options.reducedMotion || shouldUseNativeScroll(),
+    duration: options.duration ?? 0.55,
+  });
   return true;
 }
 
 export function getSectionIdFromScroll(offset = 120, ids: string[]) {
-  const scrollPos = window.scrollY + offset;
+  const scrollPos = getScrollY() + offset;
   let current = ids[0] ?? "home";
 
   for (const id of ids) {
@@ -112,7 +156,7 @@ export function getSectionIdFromScroll(offset = 120, ids: string[]) {
   }
 
   const nearBottom =
-    window.innerHeight + window.scrollY >=
+    window.innerHeight + getScrollY() >=
     document.documentElement.scrollHeight - 48;
 
   if (nearBottom) {

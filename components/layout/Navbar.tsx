@@ -9,6 +9,7 @@ import {
   getSectionIdFromScroll,
   scrollToSection,
 } from "../../utils/scrollToSection";
+import { getScrollY } from "../../utils/device";
 import Container from "./Container";
 
 const SCROLL_OFFSET = 120;
@@ -30,7 +31,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 18);
+      setScrolled(getScrollY() > 18);
       syncActive();
     };
 
@@ -38,7 +39,7 @@ export default function Navbar() {
       setActive(
         getSectionIdFromScroll(SCROLL_OFFSET, [...SECTION_IDS]) as NavSectionId
       );
-      setScrolled(window.scrollY > 18);
+      setScrolled(getScrollY() > 18);
     });
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -86,8 +87,8 @@ export default function Navbar() {
             initial={false}
             className={`site-header-shell relative overflow-hidden rounded-2xl border transition-all duration-500 ${
               scrolled
-                ? "border-white/15 bg-[#070d1c]/80 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
-                : "border-white/10 bg-[#070d1c]/45 backdrop-blur-xl"
+                ? "border-white/15 bg-[#070d1c]/92 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-md md:bg-[#070d1c]/80 md:backdrop-blur-2xl"
+                : "border-white/10 bg-[#070d1c]/85 backdrop-blur-sm md:bg-[#070d1c]/45 md:backdrop-blur-xl"
             }`}
           >
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent" />

@@ -2,15 +2,33 @@
 @import "../styles/animation.css";
 
 html {
-  /* Programmatic nav uses window.scrollTo — keep CSS auto to avoid conflicting smooth scrolls */
+  /* Programmatic nav uses JS scroll — keep CSS auto to avoid conflicting smooth scrolls */
   scroll-behavior: auto;
   scroll-padding-top: 6.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   background: #050816;
   color: white;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* iOS safe areas + tap highlights */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 /* Scrollbar */
@@ -48,6 +66,7 @@ body {
 
 .glass {
   background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -103,10 +122,10 @@ body {
   z-index: -1;
 }
 
-/* Soft section entrance helper for CSS-only cases */
+/* NOTE: Avoid content-visibility — Safari/iOS can leave sections blank
+   when combined with Framer whileInView opacity animations. */
 .reveal-ready {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 720px;
+  content-visibility: visible;
 }
 
 /* ---------- Uniform type scale (mobile → tablet → desktop) ---------- */

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { SkillCategory } from "@/lib/skill";
 import { motion, useReducedMotion } from "framer-motion";
 
+import useMobileLite from "../../hooks/useMobileLite";
+
 interface Props {
   category: SkillCategory;
   index?: number;
@@ -45,15 +47,20 @@ export default function SkillCard({
   onActivate,
 }: Props) {
   const prefersReduced = useReducedMotion();
+  const mobileLite = useMobileLite();
   const Icon = category.icon;
   const accent = ACCENTS[index % ACCENTS.length];
   const ref = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
-  const isVisible = Boolean(prefersReduced) || visible;
+  const [visible, setVisible] = useState(true);
+  const isVisible = visible;
   const mastery = Math.min(92, 68 + category.skills.length * 4);
+  const skipEntrance = Boolean(prefersReduced || mobileLite);
 
   useEffect(() => {
-    if (prefersReduced) return;
+    if (skipEntrance) {
+      setVisible(true);
+      return;
+    }
 
     const node = ref.current;
     if (!node) return;
@@ -65,22 +72,22 @@ export default function SkillCard({
           observer.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.05, rootMargin: "0px 0px -5% 0px" }
     );
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [prefersReduced]);
+  }, [skipEntrance]);
 
   return (
     <motion.article
       ref={ref}
-      initial={prefersReduced ? false : { opacity: 0, x: -24 }}
+      initial={skipEntrance ? false : { opacity: 0, x: -24 }}
       whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.08, margin: "0px 0px -10% 0px" }}
       transition={{
         duration: 0.5,
-        delay: prefersReduced ? 0 : Math.min(index * 0.08, 0.32),
+        delay: skipEntrance ? 0 : Math.min(index * 0.08, 0.32),
         ease: [0.16, 1, 0.3, 1],
       }}
       onMouseEnter={onActivate}

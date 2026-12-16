@@ -3,6 +3,8 @@
 import { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
+import useMobileLite from "../../hooks/useMobileLite";
+
 type Direction = "up" | "down" | "left" | "right" | "none";
 
 interface RevealProps {
@@ -31,12 +33,14 @@ export default function Reveal({
   direction = "up",
   className,
   once = true,
-  amount = 0.2,
+  amount = 0.15,
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
+  const mobileLite = useMobileLite();
   const offset = OFFSET[direction];
 
-  if (prefersReduced) {
+  // Skip entrance animation on mobile/iOS so content never sticks at opacity 0
+  if (prefersReduced || mobileLite) {
     return <div className={className}>{children}</div>;
   }
 
@@ -45,13 +49,12 @@ export default function Reveal({
       className={className}
       initial={{ opacity: 0, x: offset.x, y: offset.y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once, amount, margin: "0px 0px -40px 0px" }}
+      viewport={{ once, amount: Math.min(amount, 0.12), margin: "0px 0px -10% 0px" }}
       transition={{
         delay,
         duration,
         ease: [0.16, 1, 0.3, 1],
       }}
-      style={{ willChange: "transform, opacity" }}
     >
       {children}
     </motion.div>
