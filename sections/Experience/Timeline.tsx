@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import { EXPERIENCE } from "../../lib/experience";
 import TimelineItem from "./TimelineItem";
 import { easeOutExpo } from "../../utils/animation";
+import { scrollToSection } from "../../utils/scrollToSection";
 
 function formatTenure(startDate: string, endDate: string, current: boolean) {
   const start = startDate.includes("-") ? startDate.slice(-4) : startDate;
@@ -16,6 +17,7 @@ function formatTenure(startDate: string, endDate: string, current: boolean) {
 export default function Timeline() {
   const prefersReduced = useReducedMotion();
   const [activeId, setActiveId] = useState(EXPERIENCE[0]?.id ?? 1);
+  const lockedId = useRef<number | null>(null);
 
   const activeIndex = useMemo(
     () => EXPERIENCE.findIndex((item) => item.id === activeId),
@@ -33,6 +35,8 @@ export default function Timeline() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (lockedId.current != null) return;
+
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -51,9 +55,17 @@ export default function Timeline() {
 
   const scrollToRole = (id: number) => {
     setActiveId(id);
-    document.getElementById(`experience-${id}`)?.scrollIntoView({
-      behavior: prefersReduced ? "auto" : "smooth",
-      block: "center",
+    lockedId.current = id;
+
+    scrollToSection(`experience-${id}`, {
+      reducedMotion: Boolean(prefersReduced),
+      duration: 0.75,
+      onComplete: () => {
+        if (lockedId.current === id) lockedId.current = null;
+      },
+      onInterrupt: () => {
+        if (lockedId.current === id) lockedId.current = null;
+      },
     });
   };
 

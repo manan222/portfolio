@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FiArrowUp } from "react-icons/fi";
 
+import { scrollToTop } from "../../utils/scrollToSection";
+
 export default function BackToTop() {
   const prefersReduced = useReducedMotion();
   const [visible, setVisible] = useState(false);
@@ -12,10 +14,9 @@ export default function BackToTop() {
     const update = () => {
       const hero = document.getElementById("home");
       const heroBottom = hero
-        ? hero.offsetTop + hero.offsetHeight
+        ? hero.getBoundingClientRect().top + window.scrollY + hero.offsetHeight
         : window.innerHeight;
 
-      // Show as soon as the user scrolls past the hero section
       setVisible(window.scrollY >= heroBottom - 80);
     };
 
@@ -30,9 +31,9 @@ export default function BackToTop() {
   }, []);
 
   const jumpToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReduced ? "auto" : "smooth",
+    scrollToTop({
+      reducedMotion: Boolean(prefersReduced),
+      duration: 0.9,
     });
   };
 

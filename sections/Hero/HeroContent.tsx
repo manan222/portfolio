@@ -107,10 +107,10 @@ export default function HeroContent() {
 
           <motion.h1
             {...enter(0.16, 30)}
-            className="text-display mt-2 text-white sm:mt-3"
+            className="text-display mt-2 whitespace-nowrap text-white sm:mt-3"
           >
-            Abdul Manan
-            <span className="hero-name-shine mt-1 block bg-gradient-to-r from-indigo-300 via-violet-200 to-cyan-300 bg-clip-text text-transparent">
+            Abdul Manan{" "}
+            <span className="hero-name-shine bg-gradient-to-r from-indigo-300 via-violet-200 to-cyan-300 bg-clip-text text-transparent">
               Ali
             </span>
           </motion.h1>

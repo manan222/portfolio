@@ -6,6 +6,7 @@ gsap.registerPlugin(ScrollToPlugin);
 const DEFAULT_OFFSET = 104;
 
 let activeTween: gsap.core.Tween | null = null;
+let activeOnInterrupt: (() => void) | undefined;
 
 function getScrollPadding() {
   if (typeof window === "undefined") return DEFAULT_OFFSET;
@@ -31,37 +32,32 @@ export type ScrollToSectionOptions = {
   /** Instant jump when reduced motion is preferred */
   reducedMotion?: boolean;
   duration?: number;
+  /** Extra offset beyond CSS scroll-padding (px). */
+  offset?: number;
   highlight?: boolean;
   onComplete?: () => void;
   onInterrupt?: () => void;
 };
 
-/**
- * Navigate to a section with GSAP ScrollToPlugin.
- * A new call kills any in-flight scroll so rapid nav clicks stay reliable.
- */
-export function scrollToSection(
-  id: string,
+function animateScrollTo(
+  top: number,
   options: ScrollToSectionOptions = {}
 ) {
-  const section = document.getElementById(id);
-  if (!section) return false;
-
-  const offsetY = getScrollPadding();
-  const top = Math.max(0, getSectionTop(section) - offsetY);
-
   if (activeTween) {
     activeTween.kill();
     activeTween = null;
-    options.onInterrupt?.();
+    const previousInterrupt = activeOnInterrupt;
+    activeOnInterrupt = undefined;
+    previousInterrupt?.();
   }
 
-  if (options.highlight) highlightSection(section);
+  activeOnInterrupt = options.onInterrupt;
 
   if (options.reducedMotion) {
     window.scrollTo(0, top);
+    activeOnInterrupt = undefined;
     options.onComplete?.();
-    return true;
+    return;
   }
 
   activeTween = gsap.to(window, {
@@ -74,10 +70,34 @@ export function scrollToSection(
     },
     onComplete: () => {
       activeTween = null;
+      activeOnInterrupt = undefined;
       options.onComplete?.();
     },
   });
+}
 
+/**
+ * Navigate to a section with GSAP ScrollToPlugin.
+ * A new call kills any in-flight scroll so rapid nav clicks stay reliable.
+ */
+export function scrollToSection(
+  id: string,
+  options: ScrollToSectionOptions = {}
+) {
+  const section = document.getElementById(id);
+  if (!section) return false;
+
+  const offsetY = getScrollPadding() + (options.offset ?? 0);
+  const top = Math.max(0, getSectionTop(section) - offsetY);
+
+  if (options.highlight) highlightSection(section);
+  animateScrollTo(top, options);
+  return true;
+}
+
+/** Jump to the absolute top of the page (kills any in-flight section scroll). */
+export function scrollToTop(options: ScrollToSectionOptions = {}) {
+  animateScrollTo(0, options);
   return true;
 }
 
