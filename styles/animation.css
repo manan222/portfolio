@@ -458,9 +458,9 @@
 .skill-band::after {
   content: "";
   position: absolute;
-  left: 1.65rem;
-  top: 4.5rem;
-  bottom: -1.5rem;
+  left: 1.35rem;
+  top: 3.75rem;
+  bottom: -1.25rem;
   width: 2px;
   background: linear-gradient(
     to bottom,
@@ -468,6 +468,14 @@
     rgba(34, 211, 238, 0.15),
     transparent
   );
+}
+
+@media (min-width: 640px) {
+  .skill-band::after {
+    left: 1.65rem;
+    top: 4.5rem;
+    bottom: -1.5rem;
+  }
 }
 
 .skill-band:last-child::after {

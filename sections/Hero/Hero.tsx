@@ -59,7 +59,7 @@ export default function Hero() {
         </>
       )}
 
-      <div className="relative z-10 w-full pb-24 pt-8">
+      <div className="relative z-10 w-full pb-16 pt-6 sm:pb-24 sm:pt-8">
         <HeroContent />
       </div>
 

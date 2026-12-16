@@ -1,25 +1,27 @@
 export const NAV_LINKS = [
   {
     label: "Home",
-    href: "#home",
+    id: "home",
   },
   {
     label: "Experience",
-    href: "#experience",
+    id: "experience",
   },
   {
     label: "Skills",
-    href: "#skills",
+    id: "skills",
   },
   {
     label: "Projects",
-    href: "#projects",
+    id: "projects",
   },
   {
     label: "Contact",
-    href: "#contact",
+    id: "contact",
   },
-];
+] as const;
+
+export type NavSectionId = (typeof NAV_LINKS)[number]["id"];
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/manan222",

@@ -10,7 +10,7 @@ export default function Container({ children, className }: ContainerProps) {
   return (
     <div
       className={clsx(
-        "mx-auto w-full max-w-7xl px-4 md:px-10 lg:px-16",
+        "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8",
         className,
       )}
     >

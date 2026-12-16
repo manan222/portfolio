@@ -57,19 +57,19 @@ export default function ProjectCard({
       {/* Index watermark */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-2 -top-6 select-none text-[7rem] font-black leading-none text-white/[0.04] transition-colors duration-1000 ease-out group-hover:text-indigo-400/[0.08] md:text-[8.5rem]"
+        className="pointer-events-none absolute -right-2 -top-4 select-none text-[4.5rem] font-black leading-none text-white/[0.04] transition-colors duration-1000 ease-out group-hover:text-indigo-400/[0.08] sm:text-[6.5rem] md:text-[8.5rem]"
       >
         {number}
       </span>
 
-      <div className="relative z-10 flex flex-col p-7 md:p-9">
+      <div className="relative z-10 flex flex-col p-5 sm:p-7 md:p-9">
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
+            <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-cyan-300 sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.2em]">
               {project.category}
             </span>
             {project.featured && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-indigo-200">
+              <span className="inline-flex items-center gap-1 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-indigo-200 sm:px-3 sm:py-1 sm:text-[10px]">
                 <Sparkles className="h-3 w-3" />
                 Featured
               </span>
@@ -87,18 +87,18 @@ export default function ProjectCard({
           )}
         </div>
 
-        <div className="mt-8">
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-indigo-300/80">
+        <div className="mt-5 sm:mt-8">
+          <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-indigo-300/80 sm:text-xs sm:tracking-[0.28em]">
             {project.subtitle}
           </p>
-          <h3 className="mt-3 text-3xl font-black tracking-tight text-white transition-all duration-1000 ease-out group-hover:bg-gradient-to-r group-hover:from-indigo-200 group-hover:to-cyan-300 group-hover:bg-clip-text group-hover:text-transparent">
+          <h3 className="text-title mt-2 text-white transition-all duration-1000 ease-out group-hover:bg-gradient-to-r group-hover:from-indigo-200 group-hover:to-cyan-300 group-hover:bg-clip-text group-hover:text-transparent sm:mt-3">
             {project.title}
           </h3>
         </div>
 
         <p
-          className={`mt-5 leading-7 text-gray-400 transition-colors duration-700 group-hover:text-gray-300 ${
-            featuredSlot ? "line-clamp-5 md:line-clamp-none" : "line-clamp-3"
+          className={`text-body mt-3 text-gray-400 transition-colors duration-700 group-hover:text-gray-300 sm:mt-5 ${
+            featuredSlot ? "line-clamp-4 sm:line-clamp-5 md:line-clamp-none" : "line-clamp-3"
           }`}
         >
           {project.description}

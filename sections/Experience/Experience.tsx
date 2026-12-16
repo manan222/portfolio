@@ -16,7 +16,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="reveal-ready relative overflow-hidden bg-[#050816] py-32"
+      className="reveal-ready relative overflow-hidden bg-[#050816] py-16 sm:py-24 lg:py-32"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(99,102,241,0.12),_transparent_50%)]" />
       <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[140px]" />
@@ -32,25 +32,25 @@ export default function Experience() {
       )}
 
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-10">
           <Reveal>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-violet-200">
+            <div className="text-label mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-500/10 px-3 py-1 text-violet-200 sm:mb-5 sm:px-4 sm:py-1.5">
               Career chronicle
             </div>
-            <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+            <h2 className="text-display text-white">
               Professional{" "}
               <span className="bg-gradient-to-r from-indigo-300 via-violet-200 to-cyan-300 bg-clip-text text-transparent">
                 Experience
               </span>
             </h2>
-            <p className="mt-5 max-w-xl text-gray-400">
+            <p className="text-body mt-3 max-w-xl text-gray-400 sm:mt-5">
               A progressive path through enterprise products, SaaS platforms, and
               frontend systems — focused on craft, performance, and delivery.
             </p>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {[
                 { label: "Years", value: yearsActive },
                 { label: "Roles", value: companies },
@@ -61,12 +61,12 @@ export default function Experience() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-5 text-center backdrop-blur-sm"
+                  className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-3 text-center backdrop-blur-sm sm:rounded-2xl sm:px-4 sm:py-5"
                 >
-                  <p className="text-2xl font-black text-white sm:text-3xl">
+                  <p className="text-title text-white">
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-gray-500">
+                  <p className="text-label mt-1 text-gray-500">
                     {stat.label}
                   </p>
                 </div>

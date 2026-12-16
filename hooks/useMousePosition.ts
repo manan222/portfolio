@@ -12,7 +12,10 @@ export default function useMousePosition(
   const frame = useRef<number | null>(null);
   const latest = useRef({ x: 0, y: 0 });
   const callback = useRef(onMove);
-  callback.current = onMove;
+
+  useEffect(() => {
+    callback.current = onMove;
+  }, [onMove]);
 
   useEffect(() => {
     if (!enabled) return;

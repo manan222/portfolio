@@ -36,7 +36,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="reveal-ready relative overflow-hidden bg-[#050816] py-32"
+      className="reveal-ready relative overflow-hidden bg-[#050816] py-16 sm:py-24 lg:py-32"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(34,211,238,0.1),_transparent_50%)]" />
       <div className="pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full bg-violet-600/10 blur-[120px]" />
@@ -55,16 +55,16 @@ export default function Skills() {
       <Container>
         <div className="relative grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <Reveal>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+            <div className="text-label mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-1.5 text-cyan-300">
               Capability Matrix
             </div>
-            <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+            <h2 className="text-display text-white">
               Technical{" "}
               <span className="bg-gradient-to-r from-cyan-300 via-indigo-300 to-violet-300 bg-clip-text text-transparent">
                 Skills
               </span>
             </h2>
-            <p className="mt-5 max-w-md text-gray-400">
+            <p className="text-body mt-3 max-w-md text-gray-400 sm:mt-5">
               A living signal board of languages, frameworks, data systems, and
               cloud tooling used to ship production-grade products.
             </p>
@@ -86,11 +86,11 @@ export default function Skills() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.15 + i * 0.08, duration: 0.4 }}
-                  className="text-2xl font-black text-white sm:text-3xl"
+                  className="text-title text-white"
                 >
                   {stat.value}
                 </motion.p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-gray-500">
+                <p className="text-label mt-1 text-gray-500">
                   {stat.label}
                 </p>
               </motion.div>
@@ -106,7 +106,7 @@ export default function Skills() {
                 key={category.id}
                 type="button"
                 onClick={() => focusSkill(index, true)}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-all duration-300 ${
+                className={`text-caption cursor-pointer rounded-full border px-3 py-1.5 transition-all duration-300 sm:px-4 sm:py-2 ${
                   active
                     ? "border-indigo-400/50 bg-indigo-500/20 text-white shadow-[0_0_24px_rgba(99,102,241,0.25)]"
                     : "border-white/10 bg-white/[0.03] text-gray-400 hover:border-white/20 hover:text-white"

@@ -21,7 +21,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="reveal-ready relative overflow-hidden bg-[#050816] py-32"
+      className="reveal-ready relative overflow-hidden bg-[#050816] py-16 sm:py-24 lg:py-32"
     >
       {/* Distinct diagonal atmosphere */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.12),_transparent_55%)]" />
@@ -36,17 +36,17 @@ export default function Projects() {
 
       <Container>
         <Reveal className="mb-4 text-center">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-indigo-300">
+          <div className="text-label mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-500/10 px-4 py-1.5 text-indigo-300">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" />
             Selected Work
           </div>
-          <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+          <h2 className="text-display text-white">
             Featured{" "}
             <span className="bg-gradient-to-r from-indigo-300 via-violet-300 to-cyan-300 bg-clip-text text-transparent">
               Projects
             </span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-gray-400">
+          <p className="text-body mx-auto mt-3 max-w-2xl text-gray-400 sm:mt-5">
             Enterprise platforms, SaaS products, and fintech systems — each built
             for performance, clarity, and real business outcomes.
           </p>
@@ -65,7 +65,7 @@ export default function Projects() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -12 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2"
+            className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 lg:mt-14 md:grid-cols-2"
           >
             {filteredProjects.length > 0 ? (
               filteredProjects.map((project, index) => (

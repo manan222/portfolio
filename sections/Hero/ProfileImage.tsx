@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { FiStar } from "react-icons/fi";
 import developerImage from "../../public/images/abdul-manan-ali.jpeg";
 
 const ORBIT_TAGS = [
@@ -17,7 +16,7 @@ export default function ProfileImage() {
 
   return (
     <motion.div
-      className="relative mx-auto w-full max-w-[420px]"
+      className="relative mx-auto w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[420px]"
       initial={prefersReduced ? false : { opacity: 0, scale: 0.94, y: 18 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -45,7 +44,7 @@ export default function ProfileImage() {
           <div className="hero-portrait-sheen pointer-events-none absolute inset-0 z-10" />
         )}
 
-        <div className="relative h-[360px] w-full sm:h-[420px] lg:h-[520px]">
+        <div className="relative h-[300px] w-full sm:h-[380px] lg:h-[520px]">
           <Image
             src={developerImage}
             alt="Abdul Manan Ali"
@@ -56,22 +55,12 @@ export default function ProfileImage() {
           />
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 z-20 p-5 md:p-6">
-          <div className="rounded-2xl border border-white/10 bg-black/55 p-4 backdrop-blur-xl transition-colors duration-500 group-hover:border-cyan-400/25">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300">
-                  Signature focus
-                </p>
-                <p className="mt-1 text-lg font-bold text-white">
-                  React · Next.js · TypeScript
-                </p>
-              </div>
-              <div className="flex items-center gap-1 rounded-full border border-amber-300/20 bg-amber-400/10 px-2.5 py-1 text-amber-200">
-                <FiStar size={12} />
-                <span className="text-xs font-semibold">5.0</span>
-              </div>
-            </div>
+        <div className="absolute inset-x-0 bottom-0 z-20 hidden p-4 sm:block sm:p-5 md:p-6">
+          <div className="rounded-2xl border border-white/10 bg-black/55 p-3 backdrop-blur-xl transition-colors duration-500 group-hover:border-cyan-400/25 sm:p-4">
+            <p className="text-label text-cyan-300">Signature focus</p>
+            <p className="text-title mt-1 text-white">
+              React · Next.js · TypeScript
+            </p>
             <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/10">
               <div
                 className={`h-full w-[92%] rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 ${
@@ -83,34 +72,6 @@ export default function ProfileImage() {
         </div>
       </div>
 
-      <motion.div
-        initial={prefersReduced ? false : { opacity: 0, x: 16 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.7, duration: 0.55 }}
-        className={`absolute -right-2 top-10 z-30 rounded-2xl border border-indigo-400/25 bg-[#0b1224]/90 px-4 py-3 shadow-xl backdrop-blur-xl md:-right-4 ${
-          prefersReduced ? "" : "badge-float"
-        }`}
-      >
-        <p className="text-[10px] uppercase tracking-[0.2em] text-gray-500">
-          Experience
-        </p>
-        <p className="mt-1 bg-gradient-to-r from-indigo-200 to-cyan-300 bg-clip-text text-lg font-black text-transparent">
-          6+ Years
-        </p>
-      </motion.div>
-
-      <motion.div
-        initial={prefersReduced ? false : { opacity: 0, x: -16 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.85, duration: 0.55 }}
-        className="absolute -left-1 bottom-28 z-30 rounded-2xl border border-emerald-400/25 bg-[#0b1224]/90 px-4 py-3 shadow-xl backdrop-blur-xl md:-left-6"
-      >
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 motion-reduce:animate-none" />
-          <p className="text-sm font-semibold text-emerald-300">Open to work</p>
-        </div>
-      </motion.div>
-
       {ORBIT_TAGS.map((tag, index) => (
         <motion.span
           key={tag.label}
@@ -118,7 +79,7 @@ export default function ProfileImage() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.9 + index * 0.08, duration: 0.4 }}
           whileHover={prefersReduced ? undefined : { scale: 1.06, y: -2 }}
-          className={`absolute z-20 hidden cursor-default rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-[11px] font-medium text-gray-200 backdrop-blur-md transition-colors hover:border-cyan-400/40 hover:text-white sm:inline-flex ${tag.className} ${
+          className={`absolute z-20 hidden cursor-default rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-caption text-gray-200 backdrop-blur-md transition-colors hover:border-cyan-400/40 hover:text-white sm:inline-flex ${tag.className} ${
             prefersReduced ? "" : "hero-orbit-tag"
           }`}
           style={

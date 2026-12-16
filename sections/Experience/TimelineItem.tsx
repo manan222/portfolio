@@ -65,17 +65,16 @@ export default function TimelineItem({
   const prefersReduced = useReducedMotion();
   const [logoFailed, setLogoFailed] = useState(false);
   const [open, setOpen] = useState(experience.current || index === 0);
-  const [visible, setVisible] = useState(Boolean(prefersReduced));
+  const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const accent = ACCENTS[index % ACCENTS.length];
   const showLogo = Boolean(experience.logo) && !logoFailed;
   const chapter = String(index + 1).padStart(2, "0");
+  const isVisible = Boolean(prefersReduced) || visible;
+  const isOpen = active || open;
 
   useEffect(() => {
-    if (prefersReduced) {
-      setVisible(true);
-      return;
-    }
+    if (prefersReduced) return;
 
     const node = ref.current;
     if (!node) return;
@@ -94,15 +93,11 @@ export default function TimelineItem({
     return () => observer.disconnect();
   }, [prefersReduced]);
 
-  useEffect(() => {
-    if (active) setOpen(true);
-  }, [active]);
-
   return (
     <article
       ref={ref}
-      className={`dossier-plate group relative overflow-hidden rounded-[1.75rem] bg-[#0a1224]/85 transition-[transform,box-shadow] duration-300 ${
-        visible ? "is-visible" : ""
+      className={`dossier-plate group relative overflow-hidden rounded-2xl bg-[#0a1224]/85 transition-[transform,box-shadow] duration-300 sm:rounded-[1.75rem] ${
+        isVisible ? "is-visible" : ""
       } ${active ? "is-active shadow-[0_24px_80px_rgba(79,70,229,0.12)]" : ""}`}
     >
       <div
@@ -113,108 +108,108 @@ export default function TimelineItem({
 
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-1 -top-4 select-none text-[6.5rem] font-black leading-none text-white/[0.035] md:text-[7.5rem]"
+        className="pointer-events-none absolute -right-1 -top-3 select-none text-[4.5rem] font-black leading-none text-white/[0.035] sm:text-[6rem] md:text-[7.5rem]"
       >
         {chapter}
       </span>
 
-      <div className="relative z-10 p-7 md:p-9">
-        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-          <div className="flex items-start gap-4 md:gap-5">
+      <div className="relative z-10 p-4 sm:p-6 md:p-8">
+        <div className="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-start md:justify-between md:gap-6">
+          <div className="flex items-start gap-3 sm:gap-4">
             <div
-              className={`relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${accent.monogram} p-[1px]`}
+              className={`relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br sm:h-14 sm:w-14 sm:rounded-2xl ${accent.monogram} p-[1px]`}
             >
-              <div className="flex h-full w-full items-center justify-center rounded-[0.95rem] bg-[#0a1224]">
+              <div className="flex h-full w-full items-center justify-center rounded-[0.65rem] bg-[#0a1224] sm:rounded-[0.9rem]">
                 {showLogo ? (
                   <Image
                     src={experience.logo}
                     alt={experience.company}
-                    width={44}
-                    height={44}
+                    width={40}
+                    height={40}
                     className="object-contain"
                     onError={() => setLogoFailed(true)}
                   />
                 ) : (
-                  <span className="text-xl font-black text-white">
+                  <span className="text-base font-black text-white sm:text-xl">
                     {experience.company.charAt(0)}
                   </span>
                 )}
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gray-500">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-500 sm:text-[11px] sm:tracking-[0.24em]">
                   Chapter {chapter}
                 </p>
                 {experience.current && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-emerald-300 sm:px-2.5 sm:py-1 sm:text-[10px]">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 motion-reduce:animate-none" />
                     Current
                   </span>
                 )}
               </div>
 
-              <h3 className="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">
+              <h3 className="text-title mt-1.5 text-white sm:mt-2">
                 {experience.role}
               </h3>
-              <p className="mt-2 text-lg font-medium text-indigo-300">
+              <p className="text-body mt-1 font-medium text-indigo-300 sm:mt-1.5">
                 {experience.company}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2 md:justify-end">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-gray-300">
-              <FiCalendar className="text-cyan-300" size={13} />
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 md:justify-end">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-gray-300 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
+              <FiCalendar className="text-cyan-300" size={12} />
               {formatRange(
                 experience.startDate,
                 experience.endDate,
                 experience.current
               )}
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-gray-300">
-              <FiMapPin className="text-indigo-300" size={13} />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-gray-300 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
+              <FiMapPin className="text-indigo-300" size={12} />
               {experience.location}
             </span>
           </div>
         </div>
 
-        <div className="mt-7 h-1 overflow-hidden rounded-full bg-white/10">
+        <div className="mt-4 h-0.5 overflow-hidden rounded-full bg-white/10 sm:mt-5 sm:h-1">
           <div
             className={`dossier-progress h-full rounded-full bg-gradient-to-r ${accent.bar}`}
             style={{ width: experience.current ? "100%" : "78%" }}
           />
         </div>
 
-        <p className="mt-7 max-w-3xl leading-8 text-gray-300">
+        <p className="text-body mt-4 max-w-3xl text-gray-300 sm:mt-5">
           {experience.description}
         </p>
 
-        <div className="mt-8">
+        <div className="mt-4 sm:mt-5">
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left transition-colors hover:border-white/20 hover:bg-white/[0.05]"
-            aria-expanded={open}
+            className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-left transition-colors hover:border-white/20 hover:bg-white/[0.05] sm:rounded-2xl sm:px-4 sm:py-3"
+            aria-expanded={isOpen}
           >
-            <span className="text-sm font-semibold text-white">
+            <span className="text-xs font-semibold text-white sm:text-sm">
               Key responsibilities
               <span className="ml-2 text-gray-500">
                 ({experience.responsibilities.length})
               </span>
             </span>
             <motion.span
-              animate={{ rotate: open ? 180 : 0 }}
+              animate={{ rotate: isOpen ? 180 : 0 }}
               transition={{ duration: 0.25 }}
               className="text-gray-400"
             >
-              <FiChevronDown size={18} />
+              <FiChevronDown size={16} />
             </motion.span>
           </button>
 
           <AnimatePresence initial={false}>
-            {open && (
+            {isOpen && (
               <motion.div
                 initial={prefersReduced ? false : { height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
@@ -222,7 +217,7 @@ export default function TimelineItem({
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="overflow-hidden"
               >
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-3 grid gap-2 sm:mt-4 sm:gap-2.5 sm:grid-cols-2">
                   {experience.responsibilities.map((item, itemIndex) => (
                     <motion.li
                       key={item}
@@ -232,12 +227,12 @@ export default function TimelineItem({
                         delay: prefersReduced ? 0 : itemIndex * 0.04,
                         duration: 0.3,
                       }}
-                      className="flex items-start gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3.5 py-3 text-sm leading-6 text-gray-300"
+                      className="flex items-start gap-2 rounded-lg border border-white/5 bg-white/[0.02] px-2.5 py-2 text-[12px] leading-5 text-gray-300 sm:gap-3 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-sm sm:leading-6"
                     >
                       <span
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${accent.monogram}`}
+                        className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gradient-to-br sm:h-5 sm:w-5 ${accent.monogram}`}
                       >
-                        <FiCheck className="text-[#050816]" size={12} />
+                        <FiCheck className="text-[#050816]" size={10} />
                       </span>
                       {item}
                     </motion.li>
@@ -248,15 +243,15 @@ export default function TimelineItem({
           </AnimatePresence>
         </div>
 
-        <div className="mt-8">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-gray-500">
+        <div className="mt-4 sm:mt-5">
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-500 sm:mb-3 sm:text-[11px] sm:tracking-[0.22em]">
             Technology stack
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {experience.technologies.map((tech) => (
               <span
                 key={tech}
-                className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-transform duration-200 hover:-translate-y-0.5 ${accent.chip}`}
+                className={`rounded-full border px-2 py-1 text-[10px] font-medium transition-transform duration-200 hover:-translate-y-0.5 sm:px-3 sm:py-1.5 sm:text-xs ${accent.chip}`}
               >
                 {tech}
               </span>

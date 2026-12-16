@@ -1,13 +1,19 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { scrollToSection } from "../../utils/scrollToSection";
 
 export default function ScrollIndicator() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <motion.a
-      href="#experience"
+    <motion.button
+      type="button"
+      onClick={() =>
+        scrollToSection("experience", {
+          reducedMotion: Boolean(prefersReduced),
+        })
+      }
       initial={prefersReduced ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: prefersReduced ? 0 : 1.4, duration: 0.5 }}
@@ -27,6 +33,6 @@ export default function ScrollIndicator() {
           />
         </div>
       </div>
-    </motion.a>
+    </motion.button>
   );
 }

@@ -58,7 +58,7 @@ export default function Timeline() {
   };
 
   return (
-    <div className="mt-16 grid gap-10 lg:grid-cols-[220px_1fr] xl:grid-cols-[240px_1fr]">
+    <div className="mt-8 grid gap-6 sm:mt-12 sm:gap-8 lg:mt-16 lg:grid-cols-[200px_1fr] lg:gap-10 xl:grid-cols-[240px_1fr]">
       {/* Sticky career rail */}
       <aside className="hidden lg:block">
         <div className="sticky top-28">
@@ -159,7 +159,7 @@ export default function Timeline() {
       </div>
 
       {/* Dossier stack */}
-      <div className="space-y-8">
+      <div className="space-y-5 sm:space-y-6 lg:space-y-8">
         {EXPERIENCE.map((item, index) => (
           <motion.div
             key={item.id}

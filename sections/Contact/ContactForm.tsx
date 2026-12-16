@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FiSend, FiCheckCircle, FiAlertCircle } from "react-icons/fi";
 import { sendEmail } from "@/app/actions";
@@ -28,7 +28,8 @@ const labelClass =
 export default function ContactForm() {
   const prefersReduced = useReducedMotion();
   const [form, setForm] = useState<ContactFormData>(INITIAL_FORM);
-  const [success, setSuccess] = useState(false);
+  const [banner, setBanner] = useState<"success" | null>(null);
+  const lastSuccess = useRef(false);
 
   const [state, formAction, isPending] = useActionState(sendEmail, {
     success: false,
@@ -45,22 +46,32 @@ export default function ContactForm() {
   };
 
   useEffect(() => {
-    if (state.success) {
-      setSuccess(true);
+    if (!state.success || lastSuccess.current) return;
+    lastSuccess.current = true;
+
+    const frame = window.requestAnimationFrame(() => {
       setForm(INITIAL_FORM);
-      const timer = setTimeout(() => setSuccess(false), 4000);
-      return () => clearTimeout(timer);
-    }
+      setBanner("success");
+    });
+    const timer = window.setTimeout(() => {
+      setBanner(null);
+      lastSuccess.current = false;
+    }, 4000);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
   }, [state.success]);
 
   return (
-    <div className="relative p-8 md:p-10 lg:p-12">
-      <div className="mb-10 flex items-end justify-between gap-4">
+    <div className="relative p-5 sm:p-8 md:p-10 lg:p-12">
+      <div className="mb-6 flex items-end justify-between gap-4 sm:mb-10">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300/80">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-cyan-300/80 sm:text-xs sm:tracking-[0.28em]">
             Correspondence
           </p>
-          <h3 className="mt-3 text-2xl font-bold text-white md:text-3xl">
+          <h3 className="text-title mt-2 text-white sm:mt-3">
             Send a message
           </h3>
         </div>
@@ -137,7 +148,7 @@ export default function ContactForm() {
         </div>
 
         <AnimatePresence mode="wait">
-          {success && (
+          {banner === "success" && (
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}

@@ -13,7 +13,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="reveal-ready relative overflow-hidden bg-[#050816] py-32"
+      className="reveal-ready relative overflow-hidden bg-[#050816] py-16 sm:py-24 lg:py-32"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.1),_transparent_55%)]" />
       <div className="pointer-events-none absolute -bottom-24 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[120px]" />
@@ -30,8 +30,8 @@ export default function Contact() {
       )}
 
       <Container>
-        <Reveal className="mx-auto mb-16 max-w-3xl text-center">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">
+        <Reveal className="mx-auto mb-8 max-w-3xl text-center sm:mb-12 lg:mb-16">
+          <div className="text-label mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-emerald-300 sm:mb-5 sm:px-4 sm:py-1.5">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -39,14 +39,14 @@ export default function Contact() {
             Available for work
           </div>
 
-          <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+          <h2 className="text-display text-white">
             Let&apos;s start a{" "}
             <span className="bg-gradient-to-r from-indigo-300 via-violet-200 to-cyan-300 bg-clip-text text-transparent">
               conversation
             </span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-gray-400">
+          <p className="text-body mx-auto mt-3 max-w-xl text-gray-400 sm:mt-5">
             Whether you have a product brief, a collaboration idea, or a role in
             mind — share a few details and I&apos;ll get back to you promptly.
           </p>

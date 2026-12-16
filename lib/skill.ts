@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import {
   Code2,
   Globe,
@@ -8,7 +9,7 @@ import {
 export interface SkillCategory {
   id: string;
   title: string;
-  icon: any;
+  icon: LucideIcon;
   version: string;
   skills: string[];
 }
